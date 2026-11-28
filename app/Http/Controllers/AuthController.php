@@ -33,6 +33,13 @@ class AuthController extends Controller
         Auth::login($user);
 
         $request->session()->regenerate();
+        
+        // Enregistrer des informations dans la session
+        session([
+            'user_id' => $user->id,
+            'user_name' => $user->name,
+            'user_email' => $user->email,
+        ]);
 
         return redirect('/dashboard');
     }
