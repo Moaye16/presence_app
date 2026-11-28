@@ -1,59 +1,130 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion des présences
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Version](https://img.shields.io/badge/version-1.0-blue)
 
-## About Laravel
+Application web de gestion des étudiants et de suivi des présences, développée avec Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Présentation du projet
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Gestion des présences est une application web destinée aux professeurs. Elle permet de gérer une liste d'étudiants, d'enregistrer leurs présences et de consulter leur historique.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Le projet est actuellement dans sa **version 1.0 (V1)**, qui constitue une première version fonctionnelle de l'application.
 
-## Learning Laravel
+## Fonctionnalités de la V1
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+La version 1.0 propose les fonctionnalités suivantes :
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Authentification
+- Création d'un compte professeur.
+- Connexion et déconnexion.
+- Protection des pages réservées aux utilisateurs connectés.
 
-## Laravel Sponsors
+### Gestion des étudiants
+- Ajouter un étudiant.
+- Afficher la liste des étudiants.
+- Consulter les informations d'un étudiant.
+- Modifier les informations d'un étudiant.
+- Supprimer un étudiant.
+- Gestion des étudiants propre à chaque compte professeur.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Gestion des présences
+- Effectuer l'appel des étudiants.
+- Enregistrer les présences par date.
+- Définir le statut de chaque étudiant :
+  - Présent
+  - Absent
+  - Retard
+- Modifier un enregistrement de présence pour un étudiant et une date déjà enregistrés.
 
-### Premium Partners
+### Historique
+- Rechercher les présences par date.
+- Consulter les étudiants et leurs statuts pour la date sélectionnée.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Technologies utilisées
 
-## Contributing
+- **Backend :** PHP 8.2, Laravel 12
+- **Frontend :** Blade, Tailwind CSS
+- **Base de données :** SQLite
+- **Outils :** Visual Studio Code, Composer, Node.js et Git
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Installation
 
-## Code of Conduct
+### 1. Cloner le projet
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+git clone URL_DU_DEPOT
+```
 
-## Security Vulnerabilities
+### 2. Accéder au dossier
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cd presence_app
+```
 
-## License
+### 3. Installer les dépendances PHP
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install
+```
+
+### 4. Configurer l'environnement
+
+```bash
+copy .env.example .env
+```
+
+### 5. Générer la clé de l'application
+
+```bash
+php artisan key:generate
+```
+
+### 6. Configurer SQLite
+
+Créer le fichier `database.sqlite` dans le dossier `database`, puis vérifier la configuration SQLite dans `.env`.
+
+### 7. Exécuter les migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Installer les dépendances JavaScript
+
+```bash
+npm install
+```
+
+### 9. Compiler les fichiers frontend
+
+```bash
+npm run build
+```
+
+### 10. Lancer le serveur
+
+```bash
+php artisan serve
+```
+
+L'application sera accessible à l'adresse :
+
+http://127.0.0.1:8000
+
+## Évolutions futures
+
+Les prochaines versions pourront intégrer de nouvelles fonctionnalités, notamment :
+
+- Des statistiques sur les présences et les absences.
+- Des exports des feuilles de présence en PDF ou Excel.
+- Une gestion plus avancée des séances et des classes.
+- Des filtres et recherches supplémentaires.
+
+## Auteur
+
+**Kadio Moaye Emmanuel**
+
+Étudiant en 2ème année de Génie Informatique.
+- GitHub : [Moaye16](https://github.com/Moaye16)
+
+Développé dans le cadre d'un projet d'apprentissage de Laravel.
