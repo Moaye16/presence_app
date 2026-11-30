@@ -17,7 +17,7 @@ class EtudiantController extends Controller
     // Tableau de bord (gestion)
     public function dashboard()
     {
-        $etudiants = auth()->user()->etudiants()->orderByRaw("LOWER(nom) COLLATE NOCASE ASC")->orderByRaw("LOWER(prenom) COLLATE NOCASE ASC")->get();
+        $etudiants = auth()->user()->etudiants()->orderByRaw('LOWER(nom) ASC')->orderByRaw('LOWER(prenom) ASC')->get();
 
         return view('dashboard', compact('etudiants'));
     }
